@@ -240,7 +240,7 @@ export default function Contact() {
                         `}
                     >
                         <a
-                            href="/rudraksh_resume.pdf"
+                            href="/rudraksh-resume.pdf"
                             download
                             className="
                                 group block
