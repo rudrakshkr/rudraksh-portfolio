@@ -198,7 +198,7 @@ h1 {
   letter-spacing: -0.058em;
 }
 .intro p {
-  max-width: min(94%, 28.2rem);
+  max-width: min(94%, 31.5rem);
   font-size: clamp(1.0625rem, 1.42vw, 1.23rem);
   letter-spacing: -0.019em;
   line-height: 1.55;
@@ -207,6 +207,25 @@ h1 {
 .intro strong {
   font-weight: 590;
   color: #252932;
+}
+.intro-focus {
+  margin-top: 0.85em;
+}
+.intro-focus strong {
+  position: relative;
+  white-space: nowrap;
+}
+.intro-focus svg {
+  position: absolute;
+  left: 0;
+  bottom: -0.22em;
+  width: 100%;
+  height: 0.38em;
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  pointer-events: none;
 }
 .actions,
 .socials,
@@ -400,9 +419,13 @@ figure {
 figure {
   animation-delay: 0.12s;
 }
-.intro .actions {
+.intro .intro-focus {
   animation-delay: 0.18s;
 }
+.intro .actions {
+  animation-delay: 0.24s;
+}
+.intro-focus path,
 figcaption path {
   stroke-dasharray: 140;
   animation: sketch 0.85s 0.45s ease-out backwards;

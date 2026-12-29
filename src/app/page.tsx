@@ -35,9 +35,20 @@ function Hero() {
           Kumar<span>.</span>
         </h1>
         <p>
-          I build web apps with <strong>React</strong>, <strong>Node.js</strong> and{" "}
-          <strong>PostgreSQL</strong>. My content auditing tool,{" "}
-          <Link href={projectURL("brandflight")}>BrandFlight</Link>, won first place at Codex 48.
+          I build web applications end to end, from intuitive interfaces to the APIs and databases
+          behind them. My work spans real-time messaging, e-commerce and AI-powered tools, including{" "}
+          <Link href={projectURL("brandflight")}>BrandFlight</Link>, which won first place at Codex 48.
+        </p>
+        <p className="intro-focus">
+          Currently, I’m diving deeper into{" "}
+          <strong>
+            system design
+            <svg aria-hidden="true" viewBox="0 0 140 10" preserveAspectRatio="none">
+              <path d="M2 8 Q54 -1 138 5" pathLength="140" />
+            </svg>
+          </strong>
+          , exploring how architectural decisions shape the performance, reliability and scalability
+          of applications.
         </p>
         <div className="actions">
           <a className="primary" href="#projects">
