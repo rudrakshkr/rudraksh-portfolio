@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
-  /* config options here */
+const config: NextConfig = {
+  turbopack: { root: __dirname },
+  output: "export",
+  trailingSlash: true,
+  images: { unoptimized: true },
+  devIndicators: false,
 };
 
-export default nextConfig;
+export default config;

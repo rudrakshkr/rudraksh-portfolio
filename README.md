@@ -1,166 +1,36 @@
-# Rudraksh Kumar — Portfolio
+# Rudraksh Kumar • Portfolio
 
-A personal portfolio built to showcase my work, technical capabilities, projects, and software engineering experience.
+A responsive, statically exported Next.js portfolio built with the App Router, React and TypeScript. All screenshots, walkthroughs, illustrations, typefaces and the résumé are served locally. No API keys or environment variables are needed.
 
-The portfolio focuses on a clean, systems-oriented interface with interactive project case studies, responsive layouts, animations, and detailed architecture breakdowns.
+## Run locally
 
-## Tech Stack
+Use Node.js 22 or 24 with npm. From this directory, run the following commands.
 
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
-- Framer Motion
-- Lucide React
+```sh
+npm ci
+npm run dev
+```
 
-## Features
+Open [localhost:3000](http://localhost:3000). Run `npm run build` to create the production site in `out/`. Use `npm start` to serve that directory locally with the serve utility. Run `npm run lint` to check the source.
 
-- Responsive portfolio layout for desktop, tablet, and mobile
-- Animated navigation with active-section tracking
-- Hero section with interactive call-to-action buttons
-- Featured project cards with real project screenshots
-- Detailed project architecture modals
-- Core capabilities and technology sections
-- Interactive interface showcase with:
-  - Automatic horizontal scrolling
-  - Mouse dragging
-  - Trackpad horizontal scrolling
-  - Touch interaction
-  - Fullscreen image viewer
-  - Previous / next image navigation
-- Responsive navigation menu for smaller screens
-- Contact section with GitHub, LinkedIn, email, and resume links
-- Smooth scrolling between sections
-- Scroll-triggered animations and reveal effects
+## Replace the old portfolio
 
-## Featured Projects
+This is a complete replacement project. Try it in its own directory first.
 
-### Nexus Messaging App
+When integrating into the old Git repository, create a branch, keep the repository’s Git metadata, and replace the previous source and public folders with the versions here. Use the included package files and configuration. Remove the previous Tailwind PostCSS configuration (`postcss.config.mjs`) since this version uses plain CSS. Keeping obsolete source files may trigger imports of packages that are no longer used. Run a clean install and build before merging.
 
-A real-time full-stack messaging platform featuring:
+For an existing Vercel project, use the Next.js framework preset with the build command `npm run build` and the default output setting. For a static host, serve the contents of `out/` at the domain root.
 
-- AI Copilot with summaries, task extraction, and Magic Compose
-- Live presence, typing indicators, and read receipts
-- Role-based group management
-- Media uploads
-- Cursor-based infinite scrolling
-- RBAC-secured group chat environments
+## Edit the content
 
-### MyDevBlog
+- `src/data/portfolio.ts` contains contact links, project descriptions, screen lists, engineering notes and technology names.
+- `src/app/page.tsx` contains the introduction and contact message.
+- `src/components/Tech.tsx` maps technology names to icon components and colors. Change the skill filters in `src/components/Skills.tsx`.
+- `src/components/Achievements.tsx` contains coding statistics, competitions and professional development.
+- `src/app/projects/[slug]/page.tsx` builds one static page per project. `src/components/Gallery.tsx` handles slide navigation and full-screen zoom.
+- `public/screens/<slug>/` holds each project’s screenshots. Use a WebP filename without its extension in the screen list. A video entry uses the image as its poster and takes a separate MP4 filename.
+- Each gallery opens on a screenshot. **Watch tour** plays the first video in the screen list. The Nexus and PahariKnits tours use animated app screenshots. To substitute a screen recording, replace the corresponding `tour.mp4` and update its description in `src/data/portfolio.ts`.
+- `src/app/globals.css` and `src/app/portfolio.css` control the layout, motion preferences, responsive breakpoints and color palette.
+- `public/` contains the WebP illustrations and résumé. The PDF includes the original phone number and education information. Both problem counts were updated to 100+.
 
-A decoupled blog platform consisting of:
-
-- Public React client
-- Separate React admin panel
-- Express REST API
-- PostgreSQL with Prisma
-- JWT authentication
-- BcryptJS password protection
-- Role-based access control
-- Post and content management
-- AI-assisted content creation
-
-### PahariKnits
-
-A full-stack D2C e-commerce platform featuring:
-
-- React / Vite storefront
-- React Router
-- Tailwind CSS
-- Express backend
-- Prisma
-- PostgreSQL / Neon
-- Customer authentication
-- Razorpay checkout and payment verification
-- Customer order tracking
-- Cart-aware inventory
-- JWT-protected admin operations
-- Catalog and order management
-- Returns workflow
-- Transactional email functionality
-
-## Project Architecture
-
-Each featured project includes an architecture case study covering:
-
-- Client-side applications
-- Backend services
-- Databases
-- Authentication
-- APIs
-- Core capabilities
-- Interface screenshots
-
-The architecture modal is designed to make the technical decisions behind each project easier to understand rather than presenting the projects as simple screenshots.
-
-## Getting Started
-
-Clone the repository:
-
-    git clone https://github.com/rudrakshkr/rudraksh-portfolio.git
-
-Navigate into the project:
-
-    cd rudraksh-portfolio
-
-Install dependencies:
-
-    npm install
-
-Start the development server:
-
-    npm run dev
-
-Open:
-
-    http://localhost:3000
-
-## Project Structure
-
-    src/
-    ├── app/
-    │   ├── globals.css
-    │   ├── layout.tsx
-    │   └── page.tsx
-    │
-    └── components/
-        ├── layout/
-        │   └── Navbar.tsx
-        │
-        └── sections/
-            ├── featured-projects/
-            │   ├── FeaturedProjects.tsx
-            │   ├── ProjectCard.tsx
-            │   └── projects.ts
-            │
-            ├── hero/
-            │   ├── Hero.tsx
-            │   ├── HeroContent.tsx
-            │   ├── HeroTerminal.tsx
-            │   ├── HeroButtons.tsx
-            │   └── HeroStats.tsx
-            │
-            ├── ArchitectureModal.tsx
-            ├── Capabilities.tsx
-            ├── Skills.tsx
-            └── Contact.tsx
-
-    public/
-    ├── my-dev-blog/
-    ├── nexus-messaging-app/
-    ├── pahari-knits/
-    └── rudraksh-resume.pdf
-
-## Deployment
-
-The portfolio is built with Next.js and can be deployed using platforms that support Next.js applications, including Vercel.
-
-## Author
-
-**Rudraksh Kumar**
-
-Full Stack Software Engineer
-
-- GitHub: https://github.com/rudrakshkr
-- LinkedIn: https://www.linkedin.com/in/rudraksh-kumar2908
-- Email: rudrakshkumar2908@gmail.com
+Before publishing changes, check that live links open, the PDF downloads, the menu, filters and galleries work with a keyboard, and the mobile layout fits without horizontal scrolling.

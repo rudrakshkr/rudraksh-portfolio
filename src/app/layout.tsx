@@ -1,44 +1,20 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { Inter, Inter_Tight } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
+import "@fontsource/caveat/latin-500.css";
 import "./globals.css";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
-
-const interTight = Inter_Tight({
-  variable: "--font-display",
-  subsets: ["latin"],
-});
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import "./portfolio.css";
 
 export const metadata: Metadata = {
-  title: "Portfolio | Rudraksh",
-  description: "My Professional Portfolio",
+  title: "Rudraksh Kumar | Full-Stack Software Engineer",
+  description:
+    "Full-stack engineer in Himachal Pradesh, India. Explore BrandFlight, Nexus and PahariKnits, built with React, Node.js and PostgreSQL.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} ${interTight.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={GeistSans.variable + " " + GeistMono.variable}>
+      <body>{children}</body>
     </html>
   );
 }
